@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nordlicht">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<title>Nordlicht – Minecraft Server</title>
+<style>
+:root{--nacht:#070b1a;--karte:#111830;--rand:#263256;--text:#eaf2ff;--leise:#9fb0d0;--gruen:#3dffa2;--tuerkis:#2fd9e8;--violett:#a66bff;--pink:#ff6bcb}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--nacht);color:var(--text);min-height:100vh;line-height:1.5}
+.himmel{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.himmel i{position:absolute;width:90vw;height:45vh;border-radius:50%;filter:blur(70px);opacity:.3;animation:wehen 16s ease-in-out infinite alternate}
+.himmel i:nth-child(1){background:var(--gruen);top:-18vh;left:-20vw}
+.himmel i:nth-child(2){background:var(--tuerkis);top:-12vh;left:25vw;animation-delay:-5s}
+.himmel i:nth-child(3){background:var(--violett);top:-8vh;left:55vw;animation-delay:-10s}
+@keyframes wehen{to{transform:translate(8vw,8vh) skewX(-18deg) scaleY(1.3)}}
+@media (prefers-reduced-motion:reduce){.himmel i{animation:none}}
+header{position:sticky;top:0;z-index:5;background:rgba(7,11,26,.85);backdrop-filter:blur(10px);border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--gruen),var(--tuerkis),var(--violett),var(--pink)) 1}
+.leiste{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:2px;background:linear-gradient(90deg,var(--gruen),var(--tuerkis),var(--violett),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px}
+nav button{background:none;border:1px solid transparent;color:var(--leise);padding:8px 18px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{color:var(--nacht);background:linear-gradient(90deg,var(--gruen),var(--tuerkis))}
+#spielerName{width:160px;padding:8px 14px;border-radius:99px}
+@media (max-width:640px){.logo{font-size:1.2rem}#spielerName{width:135px}nav{order:3;width:100%}nav button{flex:1}}
+.fragen{margin-top:16px;border-top:1px solid var(--rand);padding-top:12px}
+.fragen h3{font-size:1rem;margin-bottom:4px}
+.fragen .zeile{align-items:flex-start}
+.fragen .zeile p{margin-top:0}
+.fragen b{color:var(--tuerkis)}
+.fragen small{color:var(--leise);margin-left:8px}
+.fragen textarea{margin:10px 0 8px}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.8rem;margin-bottom:16px}
+h2{font-size:1.2rem;margin-bottom:12px}
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.karte{background:rgba(17,24,48,.9);border:1px solid var(--rand);border-radius:16px;padding:18px;overflow-wrap:anywhere}
+article.karte>img{width:100%;height:150px;object-fit:contain;border-radius:10px;margin-bottom:12px;background:var(--nacht)}
+.karte p{color:var(--leise);white-space:pre-wrap}
+.preis{display:inline-block;margin-top:12px;font-weight:700;color:var(--gruen);border:1px solid var(--gruen);border-radius:99px;padding:3px 14px}
+.leer{color:var(--leise);text-align:center;padding:50px 20px;border:2px dashed var(--rand);border-radius:16px;grid-column:1/-1}
+.wiki{display:grid;gap:12px;margin-top:16px}
+details summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+details p{margin-top:10px}
+details img{display:block;width:auto;max-width:100%;height:auto;max-height:70vh;margin:12px auto 0}
+input,textarea{width:100%;background:var(--nacht);border:1px solid var(--rand);border-radius:10px;color:var(--text);padding:11px 12px;font:inherit;font-size:16px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--tuerkis);outline-offset:1px}
+label{display:block;margin-bottom:12px;color:var(--leise);font-size:.92rem}
+label input,label textarea{margin-top:4px;color:var(--text)}
+.knopf{border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;color:var(--nacht);background:linear-gradient(90deg,var(--gruen),var(--tuerkis),var(--violett))}
+.knopf.zweit{background:var(--rand);color:var(--text)}
+.knopf.weg{flex-shrink:0;background:var(--pink);padding:6px 14px}
+.schmal{max-width:380px;margin:30px auto}
+.zwei{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:16px;align-items:start}
+.zeile{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rand);overflow-wrap:anywhere}
+.zeile span{min-width:0}
+.meldung{min-height:1.5em;margin-top:8px;color:var(--pink)}
+#status{color:var(--gruen);margin-bottom:8px}
+.befehle{margin-top:16px}
+.befehle h3{font-size:1rem;margin-bottom:4px}
+.befehle code{min-width:0;font-family:ui-monospace,Consolas,monospace;color:var(--gruen);user-select:all}
+.knopf.kopieren{flex-shrink:0;padding:6px 14px}
+header{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+main{padding-bottom:calc(60px + env(safe-area-inset-bottom));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+</style>
+</head>
+<body>
+<div class="himmel"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="leiste">
+    <div class="logo">NORDLICHT</div>
+    <nav role="tablist">
+      <button type="button" role="tab" data-tab="wiki">Wiki</button>
+      <button type="button" role="tab" data-tab="admin">Admin</button>
+    </nav>
+    <input id="spielerName" maxlength="20" placeholder="Dein Name" aria-label="Dein Name" autocomplete="nickname">
+  </div>
+</header>
+
+<main>
+  <section id="wiki">
+    <h1>Wiki</h1>
+    <input type="search" id="suche" placeholder="Wiki durchsuchen …" aria-label="Wiki durchsuchen">
+    <div class="wiki" id="wikiListe"></div>
+  </section>
+
+  <section id="admin" hidden>
+    <h1>Admin</h1>
+    <form id="login" class="karte schmal">
+      <label>Passwort<input type="password" id="passwort" autocomplete="current-password" required></label>
+      <button class="knopf">Anmelden</button>
+      <div class="meldung" id="loginMeldung" role="alert"></div>
+    </form>
+
+    <div id="panel" hidden>
+      <div id="status" role="status"></div>
+      <div class="zwei">
+        <form id="wikiForm" class="karte">
+          <h2>Eintrag ins Wiki</h2>
+          <label>Titel<input id="wTitel" maxlength="80" required></label>
+          <label>Text<textarea id="wText" rows="9" required></textarea></label>
+          <label>Commands (optional, einer pro Zeile)<textarea id="wBefehle" rows="3" placeholder="/spawn&#10;/home" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>
+          <label>Bilder (optional, auch mehrere)<input type="file" id="wBilder" accept="image/*" multiple></label>
+          <button class="knopf">Eintrag hinzufügen</button>
+        </form>
+      </div>
+      <div class="zwei">
+        <div class="karte"><h2>Wiki-Einträge löschen</h2><div id="wikiAdmin"></div></div>
+      </div>
+      <div class="karte">
+        <h2>Für alle Spieler speichern</h2>
+        <p>Deine Änderungen liegen zuerst nur in diesem Browser. Lade die neue Datei herunter und gib sie weiter (oder lade sie auf euren Webspace hoch), damit andere sie sehen.</p>
+        <p style="margin-top:14px">
+          <button type="button" class="knopf" id="export">Neue Datei herunterladen</button>
+          <button type="button" class="knopf zweit" id="logout">Abmelden</button>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="application/json" id="daten">{"stand":0,"artikel":[],"wiki":[]}</script>
+<script>
+"use strict";
+// Unveränderte Seite merken: daraus entsteht beim Speichern die neue Datei
+const VORLAGE = document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+const SPEICHER = "nordlicht-daten";
+
+let daten = JSON.parse($("daten").textContent);
+try {
+  const lokal = JSON.parse(localStorage.getItem(SPEICHER));
+  if (lokal && lokal.stand > daten.stand) daten = lokal;
+} catch (e) {}
+
+// Fragen liegen getrennt, damit Spieler trotzdem neue Wiki-Inhalte bekommen
+const FRAGEN = "nordlicht-fragen", NAME = "nordlicht-name";
+let eigeneFragen = {}, adminAn = false;
+const offen = new Set();
+try {
+  eigeneFragen = JSON.parse(localStorage.getItem(FRAGEN)) || {};
+  $("spielerName").value = localStorage.getItem(NAME) || "";
+} catch (e) {}
+$("spielerName").oninput = () => { try { localStorage.setItem(NAME, $("spielerName").value); } catch (e) {} };
+
+function kennung(w) { return w.id || "w" + pruefsumme(w.titel + "|" + w.text); }
+function alleFragen(w) {
+  const liste = [...(w.fragen || [])], da = new Set(liste.map(f => f.id));
+  for (const f of eigeneFragen[kennung(w)] || []) if (!da.has(f.id)) liste.push(f);
+  return liste.sort((a, b) => a.zeit - b.zeit);
+}
+function fragenSpeichern() {
+  try { localStorage.setItem(FRAGEN, JSON.stringify(eigeneFragen)); return true; }
+  catch (e) { return false; }
+}
+
+function loeschKnopf(aktion) {
+  const b = neu("button", "Löschen", "knopf weg");
+  b.type = "button";
+  let timer;
+  b.onclick = () => {
+    if (b.textContent === "Löschen") {
+      b.textContent = "Wirklich löschen?";
+      timer = setTimeout(() => b.textContent = "Löschen", 4000);
+      return;
+    }
+    clearTimeout(timer);
+    aktion();
+  };
+  return b;
+}
+
+async function kopieren(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  // Ersatzweg für Browser ohne Zwischenablage-Zugriff
+  const feld = neu("textarea");
+  feld.value = text; feld.readOnly = true;
+  feld.style.cssText = "position:fixed;opacity:0";
+  document.body.append(feld);
+  feld.select(); feld.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  feld.remove();
+  return ok;
+}
+
+function befehlBereich(befehle) {
+  const box = neu("div", "", "befehle");
+  box.append(neu("h3", "Commands"));
+  for (const befehl of befehle) {
+    const zeile = neu("div", "", "zeile"), knopf = neu("button", "Kopieren", "knopf kopieren");
+    knopf.type = "button";
+    let timer;
+    knopf.onclick = async () => {
+      knopf.textContent = await kopieren(befehl) ? "Kopiert ✓" : "Bitte markieren";
+      clearTimeout(timer);
+      timer = setTimeout(() => knopf.textContent = "Kopieren", 2000);
+    };
+    zeile.append(neu("code", befehl), knopf);
+    box.append(zeile);
+  }
+  return box;
+}
+
+function fragenBereich(w) {
+  const id = kennung(w), box = neu("div", "", "fragen");
+  const liste = alleFragen(w);
+  box.append(neu("h3", "Fragen (" + liste.length + ")"));
+  for (const f of liste) {
+    const zeile = neu("div", "", "zeile"), inhalt = neu("span");
+    inhalt.append(neu("b", f.name), neu("small", new Date(f.zeit).toLocaleDateString("de-DE")), neu("p", f.text));
+    zeile.append(inhalt);
+    if (adminAn) zeile.append(loeschKnopf(() => {
+      eigeneFragen[id] = (eigeneFragen[id] || []).filter(x => x.id !== f.id);
+      fragenSpeichern();
+      w.fragen = (w.fragen || []).filter(x => x.id !== f.id);
+      speichern("Frage gelöscht.");
+    }));
+    box.append(zeile);
+  }
+  const form = neu("form"), feld = neu("textarea"), knopf = neu("button", "Frage senden", "knopf"), meldung = neu("div", "", "meldung");
+  feld.rows = 2; feld.maxLength = 500; feld.required = true;
+  feld.placeholder = "Deine Frage …"; feld.setAttribute("aria-label", "Deine Frage");
+  form.append(feld, knopf, meldung);
+  form.onsubmit = e => {
+    e.preventDefault();
+    const name = $("spielerName").value.trim(), text = feld.value.trim();
+    if (!name) { meldung.textContent = "Bitte gib zuerst oben rechts deinen Namen ein."; $("spielerName").focus(); return; }
+    if (!text) return;
+    (eigeneFragen[id] ||= []).push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, text, zeit: Date.now() });
+    if (!fragenSpeichern()) alert("Die Frage konnte in diesem Browser nicht dauerhaft gespeichert werden.");
+    zeichneWiki();
+  };
+  box.append(form);
+  return box;
+}
+
+function speichern(text) {
+  daten.stand = Date.now();
+  try {
+    localStorage.setItem(SPEICHER, JSON.stringify(daten));
+    $("status").textContent = text;
+  } catch (e) {
+    $("status").textContent = text + " Achtung: Der Browser konnte nicht speichern. Bitte jetzt die neue Datei herunterladen.";
+  }
+  zeichnen();
+}
+
+function neu(tag, text, klasse) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (klasse) el.className = klasse;
+  return el;
+}
+
+function zeichnen() {
+  zeichneWiki();
+  adminListe($("wikiAdmin"), daten.wiki, "titel");
+}
+
+function zeichneWiki() {
+  const wiki = $("wikiListe"), s = $("suche").value.trim().toLowerCase();
+  wiki.replaceChildren();
+  const treffer = daten.wiki.filter(w => (w.titel + " " + w.text + " " + (w.befehle || []).join(" ")).toLowerCase().includes(s));
+  for (const w of treffer) {
+    const d = neu("details", "", "karte");
+    d.append(neu("summary", w.titel), neu("p", w.text));
+    if (w.befehle?.length) d.append(befehlBereich(w.befehle));
+    for (const bild of w.bilder || []) {
+      const i = neu("img"); i.src = bild; i.alt = "Bild zu " + w.titel; d.append(i);
+    }
+    const id = kennung(w);
+    d.open = offen.has(id);
+    d.ontoggle = () => d.open ? offen.add(id) : offen.delete(id);
+    d.append(fragenBereich(w));
+    wiki.append(d);
+  }
+  if (!treffer.length) wiki.append(neu("div", daten.wiki.length ? "Nichts gefunden." : "Noch keine Wiki-Einträge.", "leer"));
+}
+
+function adminListe(ziel, liste, feld) {
+  ziel.replaceChildren();
+  liste.forEach((eintrag, i) => {
+    const zeile = neu("div", "", "zeile");
+    const b = loeschKnopf(() => { liste.splice(i, 1); speichern("Gelöscht."); });
+    zeile.append(neu("span", eintrag[feld]), b);
+    ziel.append(zeile);
+  });
+  if (!liste.length) ziel.append(neu("p", "Noch nichts vorhanden."));
+}
+
+// Tabs
+function zeigeTab(name) {
+  document.querySelectorAll("nav button").forEach(b => {
+    const aktiv = b.dataset.tab === name;
+    b.setAttribute("aria-selected", aktiv);
+    $(b.dataset.tab).hidden = !aktiv;
+  });
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => zeigeTab(b.dataset.tab));
+
+// Anmeldung
+function pruefsumme(t) {
+  let h = 2166136261;
+  for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return h;
+}
+const PASSWORT = 2767472111;
+$("login").onsubmit = e => {
+  e.preventDefault();
+  if (pruefsumme($("passwort").value) === PASSWORT) {
+    $("login").hidden = true;
+    $("panel").hidden = false;
+    adminAn = true; zeichneWiki();
+    $("loginMeldung").textContent = "";
+  } else {
+    $("loginMeldung").textContent = "Falsches Passwort.";
+  }
+  $("passwort").value = "";
+};
+$("logout").onclick = () => { adminAn = false; zeichneWiki(); $("panel").hidden = true; $("login").hidden = false; $("status").textContent = ""; };
+
+// Bilder verkleinern, damit die Datei klein bleibt
+function bildLesen(datei, max = 500, typ = "image/png") {
+  return new Promise((fertig, fehler) => {
+    const url = URL.createObjectURL(datei), img = new Image();
+    img.onload = () => {
+      const f = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * f); c.height = Math.round(img.height * f);
+      const g = c.getContext("2d");
+      if (typ === "image/jpeg") { g.fillStyle = "#111830"; g.fillRect(0, 0, c.width, c.height); }
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      fertig(c.toDataURL(typ, 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fehler(); };
+    img.src = url;
+  });
+}
+
+$("wikiForm").onsubmit = async e => {
+  e.preventDefault();
+  const titel = $("wTitel").value.trim(), text = $("wText").value.trim();
+  if (!titel || !text) return;
+  const form = e.target, knopf = form.querySelector("button");
+  const bilder = [];
+  knopf.disabled = true;
+  try {
+    for (const datei of $("wBilder").files) bilder.push(await bildLesen(datei, 1000, "image/jpeg"));
+  } catch (err) {
+    $("status").textContent = "Ein Bild konnte nicht gelesen werden. Bitte nimm PNG oder JPG.";
+    return;
+  } finally {
+    knopf.disabled = false;
+  }
+  const befehle = $("wBefehle").value.split("\n").map(z => z.trim()).filter(Boolean);
+  daten.wiki.push({ id: "w" + Date.now(), titel, text, bilder, befehle });
+  form.reset();
+  speichern("Wiki-Eintrag hinzugefügt.");
+};
+
+$("suche").oninput = zeichneWiki;
+
+$("export").onclick = () => {
+  const doc = new DOMParser().parseFromString(VORLAGE, "text/html");
+  doc.getElementById("daten").textContent = JSON.stringify({ ...daten, wiki: daten.wiki.map(w => ({ ...w, id: kennung(w), fragen: alleFragen(w) })) }).replace(/</g, "\\u003c");
+  const blob = new Blob(["<!DOCTYPE html>\n" + doc.documentElement.outerHTML], { type: "text/html" });
+  const a = neu("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+zeigeTab("wiki");
+zeichnen();
+</script>
+</body>
+</html>
